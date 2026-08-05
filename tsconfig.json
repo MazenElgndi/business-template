@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    // Deliberately false: with this many .jsx files that were never
+    // written with types in mind, a blanket checkJs would surface a huge
+    // number of unrelated warnings on day one. Instead, individual files
+    // opt in with a `// @ts-check` comment at the top (currently
+    // site.config.js and site-meta-plugin.js) — add the pragma to more
+    // files over time as they're worth the type-safety, rather than
+    // fixing the whole codebase at once.
+    "checkJs": false,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "strict": false
+  },
+  "include": ["src/**/*.js", "src/**/*.jsx", "*.js"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/*
+  Design tokens available to every page/component as Tailwind utilities
+  (e.g. `text-ink`, `bg-ink`, `border-ink`) — defined once here instead of
+  repeated as a raw hex value across multiple files.
+
+  Brand colors (site.themeColor / site.accentColor) intentionally stay in
+  `src/site.config.js` instead of here — they're meant to be edited per
+  client without touching CSS, and are applied at runtime (see main.jsx
+  and the components that read them directly).
+*/
+@theme {
+  --color-ink: #1f241b;
+}

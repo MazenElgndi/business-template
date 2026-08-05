@@ -1,0 +1,47 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Runs against the real built output on GitHub's runners, which have
+      # headless Chrome available — this genuinely cannot be verified
+      # inside a sandboxed dev environment without one, so it's wired in
+      # here rather than faked locally.
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v11
+        with:
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          configPath: "./.github/lighthouserc.json"
+
+      # audit-ci.jsonc allowlists only the two already-reviewed,
+      # judged-inapplicable react-router findings documented in
+      # SECURITY-NOTES.md — any *new* high/critical finding still fails
+      # the build.
+      - name: Audit dependencies (high/critical, with documented allowlist)
+        run: npx audit-ci --config audit-ci.jsonc

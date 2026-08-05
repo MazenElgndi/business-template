@@ -1,0 +1,12 @@
+FallbackResource /index.html
+
+# Security headers — see SECURITY-NOTES.md ("Round 5") and
+# website-build-brief.md Section C5 for the reasoning behind each
+# directive (connect-src/img-src broad-by-design; style-src
+# 'unsafe-inline' required by the runtime theme-color pattern).
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self' https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

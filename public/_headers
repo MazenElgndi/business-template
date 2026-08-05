@@ -1,0 +1,23 @@
+# Security headers, served on every response by Netlify. See
+# SECURITY-NOTES.md ("Round 5") and website-build-brief.md Section C5 for
+# the full reasoning behind each directive below.
+#
+# connect-src and img-src are intentionally broad (https:) at template
+# time: the real backend domain (VITE_CONTACT_API_URL) and the client's
+# real image hosts aren't known yet. Narrow both to the exact origins
+# actually in use once a specific client project is being delivered —
+# see Section C5 in the build brief — then re-test the live contact
+# form. A CSP violation shows up in the browser console, not in
+# `npm run build`.
+#
+# style-src keeps 'unsafe-inline': site.themeColor/accentColor are
+# applied at runtime via React's `style={{}}` prop across most
+# components (Hero, Header, Footer, Contact, About, Home, NotFound).
+# Removing 'unsafe-inline' here silently breaks every page's brand
+# coloring with no build error — confirmed by inspecting the actual
+# built dist/ output before writing this file.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self' https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
