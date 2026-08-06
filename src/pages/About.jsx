@@ -20,7 +20,7 @@ export default function About() {
             <div className="text-2xl font-bold" style={{ color: site.themeColor }}>
               {stat.value}
             </div>
-            <div className="mt-1 text-xs uppercase tracking-wide text-black/50">{stat.label}</div>
+            <div className="mt-1 text-xs uppercase tracking-wide text-black/60">{stat.label}</div>
           </div>
         ))}
       </div>

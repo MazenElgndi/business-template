@@ -60,7 +60,7 @@ export default function Contact() {
           href={`tel:${site.phone.replace(/\s/g, "")}`}
           className="rounded-2xl border border-black/5 p-6 text-center transition-shadow hover:shadow-md"
         >
-          <div className="text-sm font-semibold uppercase tracking-wide text-black/50">
+          <div className="text-sm font-semibold uppercase tracking-wide text-black/60">
             {t(lang, "contact.call", "Call")}
           </div>
           <div className="mt-2 font-medium text-ink">{site.phone}</div>
@@ -71,7 +71,7 @@ export default function Contact() {
           rel="noreferrer"
           className="rounded-2xl border border-black/5 p-6 text-center transition-shadow hover:shadow-md"
         >
-          <div className="text-sm font-semibold uppercase tracking-wide text-black/50">
+          <div className="text-sm font-semibold uppercase tracking-wide text-black/60">
             {t(lang, "contact.whatsapp", "WhatsApp")}
           </div>
           <div className="mt-2 font-medium text-ink">
@@ -82,18 +82,18 @@ export default function Contact() {
           href={`mailto:${site.email}`}
           className="rounded-2xl border border-black/5 p-6 text-center transition-shadow hover:shadow-md"
         >
-          <div className="text-sm font-semibold uppercase tracking-wide text-black/50">
+          <div className="text-sm font-semibold uppercase tracking-wide text-black/60">
             {t(lang, "contact.email", "Email")}
           </div>
           <div className="mt-2 font-medium text-ink">{site.email}</div>
         </a>
       </div>
 
-      <p className="mt-10 text-center text-sm text-black/50">{site.address}</p>
+      <p className="mt-10 text-center text-sm text-black/60">{site.address}</p>
 
       <div className="mx-auto mt-16 max-w-xl">
         {!CONTACT_API_URL ? (
-          <p className="rounded-2xl border border-black/5 bg-black/[0.03] p-6 text-center text-sm text-black/50">
+          <p className="rounded-2xl border border-black/5 bg-black/[0.03] p-6 text-center text-sm text-black/60">
             {t(lang, "contact.notConnectedPrefix", "Contact form isn't connected yet — set ")}
             <code className="rounded bg-black/5 px-1">VITE_CONTACT_API_URL</code>
             {t(lang, "contact.notConnectedMiddle", " in ")}

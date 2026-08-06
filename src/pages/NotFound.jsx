@@ -8,7 +8,7 @@ export default function NotFound() {
 
   return (
     <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-      <p className="text-sm font-semibold uppercase tracking-wide text-black/40">
+      <p className="text-sm font-semibold uppercase tracking-wide text-black/60">
         {t(lang, "notFound.eyebrow", "404")}
       </p>
       <h1 className="mt-3 text-3xl font-bold text-ink">

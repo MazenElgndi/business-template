@@ -48,7 +48,7 @@ export default function Home() {
                 <div className="text-2xl font-bold" style={{ color: site.themeColor }}>
                   {stat.value}
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-wide text-black/50">
+                <div className="mt-1 text-xs uppercase tracking-wide text-black/60">
                   {stat.label}
                 </div>
               </div>
